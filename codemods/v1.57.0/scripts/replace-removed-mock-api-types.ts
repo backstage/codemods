@@ -152,7 +152,14 @@ const transform: Codemod<TSX> = async (root) => {
           metric.increment({ action: reexport ? 'reexport-todo' : 'value-todo', name: spec.importedName })
         }
       }
-      if (types.length && requiredUtilities(spec.importedName).some((name) => utilities.has(name))) {
+      const shadowed = requiredUtilities(spec.importedName).filter((name) => utilities.has(name))
+      if (types.length && shadowed.length) {
+        const message = `TODO(backstage-codemod): ${spec.importedName} was removed from @backstage/frontend-test-utils in 1.57; replace it with a type derived from mockApis.${method} manually (shadowed or imported utility type: ${shadowed.join(', ')}).`
+        for (const ref of types) {
+          if (todos.add(ref, message)) {
+            metric.increment({ action: 'shadowed-utility-todo', name: spec.importedName })
+          }
+        }
         continue
       }
       if (types.length) {

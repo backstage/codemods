@@ -2,6 +2,12 @@
   "replace-removed-frontend-plugin-api-types": [
     {
       "cardinality": {
+        "action": "heritage-todo"
+      },
+      "count": 2
+    },
+    {
+      "cardinality": {
         "action": "type-migrated",
         "name": "ExtensionAttachTo"
       },

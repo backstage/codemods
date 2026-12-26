@@ -225,8 +225,8 @@ nodes:
         # is a syntax error under sh (Linux) even though cmd accepts it.
         run: 'node -e "import(require(process.env.CODEMOD_URL_MODULE).pathToFileURL(process.env.CODEMOD_PATH+String.fromCharCode(47)+process.env.CODEMOD_SCRIPT))" ${{ state.targetDirEncoded }}'
 
-      # --- BREAKING: React 17 removed from peer dependency ranges (step 12)
-      - name: 'Drop React 17 from peerDependencies ranges'
+      # --- BREAKING: React below 18 removed from peer dependency ranges (step 12)
+      - name: 'Drop React alternatives below 18 from peerDependencies ranges'
         js-ast-grep:
           js_file: scripts/update-react-peer-dependency-ranges.ts
           language: 'json'

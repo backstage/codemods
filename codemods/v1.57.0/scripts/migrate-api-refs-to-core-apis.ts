@@ -50,17 +50,11 @@ function todo(root: SgNode<TSX, 'program'>, node: SgNode<TSX>, message: string):
   const inline = column > indent.length
   let trailing = 0
   if (inline) {
-    // Columns are UTF-8 bytes, not JS string indexes.
-    let bytes = 0
-    let before = ''
-    for (const char of source.split('\n')[line] ?? '') {
-      if (bytes >= column) {
-        break
-      }
-      const point = char.codePointAt(0) ?? 0
-      bytes += point < 0x80 ? 1 : point < 0x800 ? 2 : point < 0x10000 ? 3 : 4
-      before += char
-    }
+    // Columns count code points, not UTF-8 bytes or UTF-16 units.
+    // oxlint-disable-next-line unicorn/prefer-spread
+    const before = Array.from(source.split('\n')[line] ?? '')
+      .slice(0, column)
+      .join('')
     trailing = before.match(/[ \t]*$/)?.[0].length ?? 0
   }
   metric.increment({ action: 'todo' })
@@ -71,7 +65,9 @@ function todo(root: SgNode<TSX, 'program'>, node: SgNode<TSX>, message: string):
   }
 }
 
-// ponytail: skip even unrelated scopes; restore scope analysis if this blocks common files.
+// Conservative: any local `coreApis` binding skips the whole file, even an unrelated
+// scope (see the shadow_* fixtures). Restore real scope analysis if this proves too
+// coarse for common files.
 function binds(node: SgNode<TSX> | null, name: string): boolean {
   if (!node) {
     return false

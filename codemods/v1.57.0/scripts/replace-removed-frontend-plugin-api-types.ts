@@ -41,6 +41,11 @@ function reexportTodo(name: string): string | null {
     : null
 }
 
+function heritageTodo(name: 'ProgressProps' | 'ExtensionAttachTo'): string {
+  const action = name === 'ProgressProps' ? 'remove it from' : 'replace it in'
+  return `TODO(backstage-codemod): ${name} was removed from @backstage/frontend-plugin-api in 1.57; ${action} this extends/implements clause manually.`
+}
+
 function heritageEntry(ref: Node): Node | null {
   const parent = ref.parent()
   const entry =
@@ -184,10 +189,18 @@ const transform: Codemod<TSX> = async (root) => {
       const heritage = refs.map((ref) => heritageEntry(ref))
       for (const entry of heritage) {
         const clause = entry?.parent()
-        if (oldName === 'ProgressProps' && entry && clause && !clause.children().some((child) => child.is('comment'))) {
+        if (!entry || !clause) {
+          continue
+        }
+        if (oldName === 'ProgressProps' && !clause.children().some((child) => child.is('comment'))) {
           const group = heritageRemovals.get(clause.id()) ?? { clause, entries: new Set<number>() }
           group.entries.add(entry.id())
           heritageRemovals.set(clause.id(), group)
+        } else if (
+          (oldName === 'ProgressProps' || oldName === 'ExtensionAttachTo') &&
+          todos.add(entry, heritageTodo(oldName))
+        ) {
+          metric.increment({ action: 'heritage-todo' })
         }
       }
       const typeRefs = refs.filter(
