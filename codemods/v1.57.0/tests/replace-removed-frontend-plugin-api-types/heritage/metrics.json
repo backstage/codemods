@@ -1,0 +1,24 @@
+{
+  "replace-removed-frontend-plugin-api-types": [
+    {
+      "cardinality": {
+        "action": "heritage-todo"
+      },
+      "count": 2
+    },
+    {
+      "cardinality": {
+        "action": "type-migrated",
+        "name": "ExtensionAttachTo"
+      },
+      "count": 1
+    },
+    {
+      "cardinality": {
+        "action": "type-migrated",
+        "name": "ProgressProps"
+      },
+      "count": 1
+    }
+  ]
+}

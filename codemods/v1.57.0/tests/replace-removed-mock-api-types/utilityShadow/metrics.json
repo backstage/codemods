@@ -1,0 +1,18 @@
+{
+  "replace-removed-mock-api-types": [
+    {
+      "cardinality": {
+        "action": "shadowed-utility-todo",
+        "name": "MockFetchApi"
+      },
+      "count": 1
+    },
+    {
+      "cardinality": {
+        "action": "type-migrated",
+        "name": "MockFetchApiOptions"
+      },
+      "count": 1
+    }
+  ]
+}
