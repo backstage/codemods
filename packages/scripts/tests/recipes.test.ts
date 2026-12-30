@@ -5,10 +5,14 @@ import { join } from 'node:path'
 import { recipeDirForFile, recipeDirs } from '../src/lib/recipes.ts'
 import { runBin, tempDir } from './helpers.ts'
 
-test('recipe discovery and version sync support flat versions and the nested misc recipe only', () => {
+test('recipe discovery and version sync support flat versions and the nested misc recipes only', () => {
   const root = tempDir('recipes-')
   try {
-    const directories = ['codemods/v1.54.0', 'codemods/misc/mui4-to-bui-migration-recipe']
+    const directories = [
+      'codemods/v1.54.0',
+      'codemods/misc/mui4-to-bui-migration-recipe',
+      'codemods/misc/cli-module-native-typescript-recipe',
+    ]
     for (const directory of [...directories, 'codemods/v1.54.0/standalone']) {
       mkdirSync(join(root, directory), { recursive: true })
       writeFileSync(join(root, directory, 'package.json'), JSON.stringify({ version: '1.2.3' }))

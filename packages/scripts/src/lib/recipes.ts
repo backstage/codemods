@@ -1,11 +1,18 @@
 import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-/** Published recipes: one per version, plus the nested misc recipe. */
-export function recipeDirs(root = 'codemods'): string[] {
-  return readdirSync(root, { withFileTypes: true })
+function subdirectories(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
-    .map((entry) => join(root, entry.name, ...(entry.name === 'misc' ? ['mui4-to-bui-migration-recipe'] : [])))
+    .map((entry) => entry.name)
+}
+
+/** Published recipes: one per version, plus every nested recipe under misc. */
+export function recipeDirs(root = 'codemods'): string[] {
+  return subdirectories(root)
+    .flatMap((name) =>
+      name === 'misc' ? subdirectories(join(root, name)).map((nested) => join(root, name, nested)) : [join(root, name)],
+    )
     .filter((directory) => existsSync(join(directory, 'package.json')))
     .sort()
 }

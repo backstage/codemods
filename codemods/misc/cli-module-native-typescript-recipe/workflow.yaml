@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/codemod/codemod/refs/heads/main/schemas/workflow.json
+
+version: '1'
+
+nodes:
+  - id: apply-recipe
+    name: 'Make workspace CLI modules loadable with native Node.js type stripping'
+    type: automatic
+    steps:
+      - name: 'Add explicit file extensions to relative imports in CLI modules'
+        js-ast-grep:
+          js_file: scripts/add-cli-module-import-extensions.ts
+          language: 'tsx'
+          include:
+            - '**/*.ts'
+            - '**/*.tsx'
+          exclude:
+            - '**/node_modules/**'
+            - '**/dist/**'
+            - '**/dist-types/**'
+      - name: 'Read package.json with createRequire in CLI modules'
+        js-ast-grep:
+          js_file: scripts/replace-cli-module-package-json-import.ts
+          language: 'tsx'
+          include:
+            - '**/*.ts'
+            - '**/*.tsx'
+          exclude:
+            - '**/node_modules/**'
+            - '**/dist/**'
+            - '**/dist-types/**'
