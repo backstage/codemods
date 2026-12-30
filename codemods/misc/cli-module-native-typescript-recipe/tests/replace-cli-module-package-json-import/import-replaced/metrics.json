@@ -1,0 +1,10 @@
+{
+  "replace-cli-module-package-json-import": [
+    {
+      "cardinality": {
+        "action": "package-json-import-replaced"
+      },
+      "count": 1
+    }
+  ]
+}

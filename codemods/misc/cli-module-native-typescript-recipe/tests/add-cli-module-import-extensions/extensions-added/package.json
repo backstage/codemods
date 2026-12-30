@@ -1,0 +1,1 @@
+{"name": "@internal/cli-module-example", "version": "0.1.0", "main": "src/index.ts", "backstage": {"role": "cli-module"}}

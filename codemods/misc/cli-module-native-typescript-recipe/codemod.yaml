@@ -1,0 +1,19 @@
+schema_version: '1.0'
+
+name: '@backstage/cli-module-native-typescript-recipe'
+version: '0.0.0'
+description: 'Backstage CLI modules: Migration recipe that makes workspace CLI module sources loadable by Node.js with native type stripping.'
+author: 'Backstage Authors'
+license: 'Apache-2.0'
+workflow: 'workflow.yaml'
+
+targets:
+  languages: ['tsx', 'ts']
+
+keywords: ['backstage', 'cli', 'cli-module', 'node', 'recipe', 'workflow']
+
+registry:
+  access: 'public'
+  visibility: 'public'
+
+capabilities: []

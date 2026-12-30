@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+import { createCliModule } from '@backstage/cli-node';
+
+export default createCliModule({
+  packageJson: createRequire(import.meta.url)('../package.json') as {
+    name: string;
+  },
+  init: async reg => {
+    reg.addCommand({
+      path: ['example'],
+      description: 'An example command',
+      execute: { loader: () => import('./commands/example.ts') },
+    });
+  },
+});

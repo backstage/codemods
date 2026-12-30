@@ -5,6 +5,17 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
+"@backstage/cli-module-native-typescript-recipe@workspace:codemods/misc/cli-module-native-typescript-recipe":
+  version: 0.0.0-use.local
+  resolution: "@backstage/cli-module-native-typescript-recipe@workspace:codemods/misc/cli-module-native-typescript-recipe"
+  dependencies:
+    "@backstage/scripts": "workspace:*"
+    "@codemod.com/jssg-types": "npm:1.6.3"
+    "@jssg/utils": "patch:@jssg/utils@npm%3A0.0.11#~/.yarn/patches/@jssg-utils-npm-0.0.11-19369c37c8.patch"
+    codemod: "npm:1.18.3"
+  languageName: unknown
+  linkType: soft
+
 "@backstage/config@npm:^1.3.10":
   version: 1.3.10
   resolution: "@backstage/config@npm:1.3.10"

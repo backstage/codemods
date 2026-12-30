@@ -1,0 +1,10 @@
+{
+  "add-cli-module-import-extensions": [
+    {
+      "cardinality": {
+        "action": "extension-added"
+      },
+      "count": 5
+    }
+  ]
+}
